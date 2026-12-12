@@ -62,7 +62,7 @@ dsh-java-plugins/
 
 - JDK 17+
 - Maven 3.9+
-- dsh-java 0.2.1（提供 `dsh-java-types` 契约包）
+- dsh-java 0.2.3（提供 `dsh-java-types` 契约包）
 - 可选（被管理的目标实例）：MySQL 5.7+ / 8.x、OceanBase（MySQL 兼容模式）、DaMeng 8（JDBC 驱动已内置）
 
 ## 快速开始
@@ -87,13 +87,13 @@ mvn package -DskipTests
 
 ```bash
 # MySQL（端口 8091）
-java -jar dsh-java-mysql/dsh-java-mysql-app/target/dsh-java-mysql-app-0.2.1-exec.jar
+java -jar dsh-java-mysql/dsh-java-mysql-app/target/dsh-java-mysql-app-0.2.3-exec.jar
 
 # OceanBase（端口 8093）
-java -jar dsh-java-oceanbase/dsh-java-oceanbase-app/target/dsh-java-oceanbase-app-0.2.1-exec.jar
+java -jar dsh-java-oceanbase/dsh-java-oceanbase-app/target/dsh-java-oceanbase-app-0.2.3-exec.jar
 
 # DaMeng（端口 8094）
-java -jar dsh-java-dameng/dsh-java-dameng-app/target/dsh-java-dameng-app-0.2.1-exec.jar
+java -jar dsh-java-dameng/dsh-java-dameng-app/target/dsh-java-dameng-app-0.2.3-exec.jar
 ```
 
 | 工程 | 访问地址 |
@@ -107,7 +107,7 @@ java -jar dsh-java-dameng/dsh-java-dameng-app/target/dsh-java-dameng-app-0.2.1-e
 ### 3. 启动虚拟商城
 
 ```bash
-java -jar dsh-java-mall/dsh-java-mall-app/target/dsh-java-mall-app-0.2.1-exec.jar
+java -jar dsh-java-mall/dsh-java-mall-app/target/dsh-java-mall-app-0.2.3-exec.jar
 ```
 
 打开 <http://127.0.0.1:8092>，默认演示用户 `customer-1`。
@@ -118,34 +118,34 @@ java -jar dsh-java-mall/dsh-java-mall-app/target/dsh-java-mall-app-0.2.1-exec.ja
 
 ```bash
 # MySQL 插件
-JAR="$PWD/dsh-java-mysql/dsh-java-mysql-plugin/target/dsh-java-mysql-plugin-0.2.1.jar"
+JAR="$PWD/dsh-java-mysql/dsh-java-mysql-plugin/target/dsh-java-mysql-plugin-0.2.3.jar"
 curl -X POST http://localhost:8090/api/harness/plugins/install \
   -H 'Content-Type: application/json' \
-  -d "{\"pluginId\":\"dsh-java-mysql-plugin\",\"displayName\":\"DSH MySQL Plugin\",\"pluginVersion\":\"0.2.1\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-mysql-plugin-0.2.1.jar\"}"
+  -d "{\"pluginId\":\"dsh-java-mysql-plugin\",\"displayName\":\"DSH MySQL Plugin\",\"pluginVersion\":\"0.2.3\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-mysql-plugin-0.2.3.jar\"}"
 curl -X POST http://localhost:8090/api/harness/plugins/activate \
   -H 'Content-Type: application/json' -d '{"pluginId":"dsh-java-mysql-plugin"}'
 
 # OceanBase 插件
-JAR="$PWD/dsh-java-oceanbase/dsh-java-oceanbase-plugin/target/dsh-java-oceanbase-plugin-0.2.1.jar"
+JAR="$PWD/dsh-java-oceanbase/dsh-java-oceanbase-plugin/target/dsh-java-oceanbase-plugin-0.2.3.jar"
 curl -X POST http://localhost:8090/api/harness/plugins/install \
   -H 'Content-Type: application/json' \
-  -d "{\"pluginId\":\"dsh-java-oceanbase-plugin\",\"displayName\":\"DSH OceanBase Plugin\",\"pluginVersion\":\"0.2.1\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-oceanbase-plugin-0.2.1.jar\"}"
+  -d "{\"pluginId\":\"dsh-java-oceanbase-plugin\",\"displayName\":\"DSH OceanBase Plugin\",\"pluginVersion\":\"0.2.3\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-oceanbase-plugin-0.2.3.jar\"}"
 curl -X POST http://localhost:8090/api/harness/plugins/activate \
   -H 'Content-Type: application/json' -d '{"pluginId":"dsh-java-oceanbase-plugin"}'
 
 # DaMeng 插件
-JAR="$PWD/dsh-java-dameng/dsh-java-dameng-plugin/target/dsh-java-dameng-plugin-0.2.1.jar"
+JAR="$PWD/dsh-java-dameng/dsh-java-dameng-plugin/target/dsh-java-dameng-plugin-0.2.3.jar"
 curl -X POST http://localhost:8090/api/harness/plugins/install \
   -H 'Content-Type: application/json' \
-  -d "{\"pluginId\":\"dsh-java-dameng-plugin\",\"displayName\":\"DSH DaMeng Plugin\",\"pluginVersion\":\"0.2.1\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-dameng-plugin-0.2.1.jar\"}"
+  -d "{\"pluginId\":\"dsh-java-dameng-plugin\",\"displayName\":\"DSH DaMeng Plugin\",\"pluginVersion\":\"0.2.3\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-dameng-plugin-0.2.3.jar\"}"
 curl -X POST http://localhost:8090/api/harness/plugins/activate \
   -H 'Content-Type: application/json' -d '{"pluginId":"dsh-java-dameng-plugin"}'
 
 # Mall 插件
-JAR="$PWD/dsh-java-mall/dsh-java-mall-plugin/target/dsh-java-mall-plugin-0.2.1.jar"
+JAR="$PWD/dsh-java-mall/dsh-java-mall-plugin/target/dsh-java-mall-plugin-0.2.3.jar"
 curl -X POST http://localhost:8090/api/harness/plugins/install \
   -H 'Content-Type: application/json' \
-  -d "{\"pluginId\":\"dsh-java-mall-plugin\",\"displayName\":\"DSH Mall Plugin\",\"pluginVersion\":\"0.2.1\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-mall-plugin-0.2.1.jar\"}"
+  -d "{\"pluginId\":\"dsh-java-mall-plugin\",\"displayName\":\"DSH Mall Plugin\",\"pluginVersion\":\"0.2.3\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-mall-plugin-0.2.3.jar\"}"
 curl -X POST http://localhost:8090/api/harness/plugins/activate \
   -H 'Content-Type: application/json' -d '{"pluginId":"dsh-java-mall-plugin"}'
 ```
@@ -201,7 +201,7 @@ curl -X POST http://localhost:8090/api/harness/plugins/activate \
 1. **目录命名**：`{项目名}-app`（Spring Boot 应用）+ `{项目名}-plugin`（Harness 插件）
 2. **包路径**：`net.linlan.dsh.{业务域}`，底层契约包 `net.linlan.dsh.domain.*`
 3. **groupId**：`net.linlan.dsh`
-4. **types 依赖**：`net.linlan:dsh-java-types:0.2.1`，scope=provided
+4. **types 依赖**：`net.linlan:dsh-java-types:0.2.3`，scope=provided
 5. **SPI 注册**：`META-INF/services/net.linlan.dsh.domain.spi.JavaHarnessPlugin` 文件内写入插件入口类全限定名
 6. **plugin.yaml**：`META-INF/plugin.yaml` 声明插件 id、name、version、entrypoint
 7. **工具实现**：继承 `AbstractTool`，实现 `name()`/`description()`/`parameters()`/`run()`，通过 `objectSchema()`/`stringSchema()` 构建参数 schema

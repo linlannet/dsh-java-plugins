@@ -15,7 +15,7 @@
 商城服务本身无需数据库插件，可直接启动：
 
 ```bash
-java -jar dsh-java-mall-app/target/dsh-java-mall-app-0.2.1-exec.jar
+java -jar dsh-java-mall-app/target/dsh-java-mall-app-0.2.3-exec.jar
 ```
 
 或开发模式：
@@ -27,13 +27,13 @@ mvn spring-boot:run -pl dsh-java-mall-app
 打开 <http://127.0.0.1:8092>。默认演示用户是 `customer-1`。
 
 > App 模块采用 exec 打包：可运行的是 `-exec.jar`（fat jar，仅在 `target/` 生成，不上传 Maven Central），
-> `dsh-java-mall-app-0.2.1.jar` 为瘦 jar，仅供依赖使用。
+> `dsh-java-mall-app-0.2.3.jar` 为瘦 jar，仅供依赖使用。
 
 > 重要：页面右上角的 **AI 客服** 不是商城独立能力。必须先在 `deepseek-harness-java` 中导入并启动 `dsh-java-mall-plugin` 插件，否则客服无法调用商品、订单和物流工具。完整接入流程见 Harness 仓库的 [`README.md`](../deepseek-harness-java/README.md)。
 
 ## 安装客服插件
 
-先编译本项目，插件 JAR 在 `dsh-java-mall-plugin/target/dsh-java-mall-plugin-0.2.1.jar`：
+先编译本项目，插件 JAR 在 `dsh-java-mall-plugin/target/dsh-java-mall-plugin-0.2.3.jar`：
 
 ```bash
 mvn package -DskipTests
@@ -42,11 +42,11 @@ mvn package -DskipTests
 先启动 `deepseek-harness-java`（端口 8090），然后调用安装接口：
 
 ```bash
-JAR="$PWD/dsh-java-mall-plugin/target/dsh-java-mall-plugin-0.2.1.jar"
+JAR="$PWD/dsh-java-mall-plugin/target/dsh-java-mall-plugin-0.2.3.jar"
 
 curl -X POST http://localhost:8090/api/harness/plugins/install \
   -H 'Content-Type: application/json' \
-  -d "{\"pluginId\":\"dsh-java-mall-plugin\",\"displayName\":\"DSH Mall Plugin\",\"pluginVersion\":\"0.2.1\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-mall-plugin-0.2.1.jar\"}"
+  -d "{\"pluginId\":\"dsh-java-mall-plugin\",\"displayName\":\"DSH Mall Plugin\",\"pluginVersion\":\"0.2.3\",\"runtimeType\":\"JAVA_NATIVE\",\"sourcePath\":\"$JAR\",\"entrypoint\":\"dsh-java-mall-plugin-0.2.3.jar\"}"
 
 curl -X POST http://localhost:8090/api/harness/plugins/activate \
   -H 'Content-Type: application/json' \
