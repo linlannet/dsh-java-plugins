@@ -1,5 +1,14 @@
 # 版本
 
+## 版本号：0.3.0
+- 更新日期：2026-12-23
+
+1. 版本联动（六仓统一 0.2.3 → 0.3.0）：内部版本号与 dsh-java 0.3.0 对齐
+2. 四个 plugin 子模块 `dsh-java-types` 契约依赖升级 0.2.3 → 0.3.0（保持 `provided` scope）
+3. 顶层及全部子模块 parent/自身版本统一至 0.3.0（共 13 个 pom、17 处声明）
+4. 四个 `plugin.yaml` 的 `version` 字段同步至 0.3.0，README / llms.txt / AGENTS.md 中的 jar 文件名与插件安装示例统一为 0.3.0
+5. 契约版本仍为 `1.0.0`，插件契约与端点未变更；对应 dsh-java / dsh-rust / dsh-desktop / dsh-mobile / dsh-java-release 同批升至 0.3.0
+
 ## 版本号：0.2.3
 - 更新日期：2026-12-12
 

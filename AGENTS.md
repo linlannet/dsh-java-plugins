@@ -1,7 +1,7 @@
 # AGENTS.md — dsh-java-plugins
 
 ## Project
-Java native plugins for dsh-java: MySQL, OceanBase, Dameng and Mall. Version 0.2.3.
+Java native plugins for dsh-java: MySQL, OceanBase, Dameng and Mall. Version 0.3.0.
 
 ## Layout
 - `dsh-java-<name>/dsh-java-<name>-plugin` thin plugin JAR (`META-INF/plugin.yaml` + entry class)
